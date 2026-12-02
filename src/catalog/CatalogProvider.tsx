@@ -4,6 +4,7 @@ import type { CatalogSnapshot } from "./types.ts";
 import { CATALOG_SNAPSHOT } from "./snapshot.ts";
 import { createCatalogRepository } from "./repository.ts";
 import { limitCatalogToExport } from "./static-routes.ts";
+import { applyProgramArtwork } from "./program-artwork.ts";
 const catalogRepository = createCatalogRepository(
     process.env.NEXT_PUBLIC_SUPABASE_URL || "",
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "",
@@ -29,7 +30,7 @@ export function CatalogProvider({ children }: { children: React.ReactNode }) {
         try {
             const next = await catalogRepository.loadPublishedCatalog();
             // Static exports can refresh existing routes; newly published IDs need a rebuild.
-            setCatalog(limitCatalogToExport(next, CATALOG_SNAPSHOT));
+            setCatalog(applyProgramArtwork(limitCatalogToExport(next, CATALOG_SNAPSHOT)));
             setError("");
         } catch {
             setError("최신 콘텐츠를 불러오지 못했습니다. 마지막 게시 내용을 표시합니다.");
