@@ -9,6 +9,7 @@ const check = process.argv.includes("--check");
 const build = process.argv.includes('--build');
 if (build) nextEnv.loadEnvConfig(root, false);
 const tasks = [
+    ["generate-integrated-history.mjs", ...(check ? ["--check"] : [])],
     ...(build ? [["catalog/snapshot.ts"]] : []),
     ["sync-design-tokens.ts", ...(check ? ["--check"] : [])],
     ["audit-component-system.ts", check ? "--check" : "--write"],
