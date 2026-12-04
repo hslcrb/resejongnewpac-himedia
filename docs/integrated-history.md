@@ -2,35 +2,40 @@
 
 ## KO
 ### 관람 준비의 정보 구조
-홈 소스는 카탈로그, 날짜별 프로그램 탐색, 예매 선택, 방문 안내를 연결한다. 방문 안내에는 교통·주차, 공간·좌석, 접근성 서비스가 별도 경로로 선언된다. 이는 코드에서 직접 확인한 구조이며 실제 링크 동작이나 대관 여정의 완성은 아직 검증하지 않았다. [E1]
-
+홈 소스는 카탈로그, 날짜별 프로그램 탐색, 예매 선택, 방문 안내를 연결한다. 교통·주차, 공간·좌석, 접근성 서비스가 별도 경로로 선언된다. 실제 링크 동작과 대관 여정의 완성은 미검증이다. [E1]
+### 루트 정본과 회귀 복구
+2026-11-26의 루트 통합 기록은 v5 하위 앱을 루트로 옮기는 결정과 실행 계약의 변화를 보여준다. 이후 프로그램 그리드의 최소 너비와 반응형 열, 방문 사진·소개 레이아웃, 소식 목록의 grid 표시가 복구됐다. CSS 변경의 의미를 확인했지만 전체 화면 재현은 하지 못했다. [E2] [E3] [E4] [E5]
 ### 포스터의 차별화
-2026-12-02 커밋의 기록은 15개 중 14개 프로그램에 포스터가 없었던 문제를 설명한다. 공식 이미지 우선순위를 유지하면서 편집용 그래픽을 추가했다는 당시 기록이며, 변경 파일 목록에는 WebP 자산이 존재한다. 실제 이미지의 외관·권리·렌더링은 미검증이다. [E2]
-
-### 구현과 한계
-Next.js 정적 export와 기존 디자인 시스템 준비 스크립트를 확인했다. 이번 개발기는 단일 Markdown에서 TSX를 생성하는 별도 페이지로 설계한다. 전체 이력, 빌드, 접근성 및 배포 성공을 주장하지 않는다. [E3]
+2026-12-02의 개발 기록은 15개 중 14개 프로그램의 포스터 누락을 설명한다. 이번 조사에서 14개 WebP 원본의 시각적 차이를 직접 확인했다. 코드는 기존 이미지가 있으면 보존하고 지정된 ID에만 편집 그래픽과 대체 텍스트를 연결한다. 공식 홍보물로 간주하지 않으며 권리와 실제 카드 렌더는 별도 검증 대상이다. [E6]
+### 디자인 시스템과 검증의 경계
+Next.js 정적 export의 준비 단계에 단일 Markdown 기반 생성기를 연결했다. 기존 SiteShell의 main 안에서 공용 텍스트·표면·링크 컴포넌트를 사용하며, 언어와 근거 탐색을 제공하도록 설계했다. 원본 전체 checkout과 전체 제품 빌드, 모든 역사적 diff, 실제 제품 접근성·배포는 검증되지 않았다. [E7] [E8]
 
 ## EN
 ### Information architecture for planning a visit
-The home source connects the catalog, date-based discovery, booking selection and visitor guidance. Separate paths are declared for transport and parking, venues and seating, and accessibility services. This is directly observed code structure; link behavior and the complete venue-hire journey remain unverified. [E1]
-
+The home source connects the catalog, date-based discovery, booking selection and visitor guidance. Transport and parking, venues and seating, and accessibility services have separate declared routes. Link behavior and the complete venue-hire journey remain unverified. [E1]
+### Canonical root and regression recovery
+The root consolidation record dated 2026-11-26 shows the decision to move the v5 app to the root and the resulting execution contract. Subsequent changes restore minimum widths and responsive columns for the program grid, the visit photo and identity layout, and grid display for news rows. The CSS changes were inspected, but the complete screens were not reproduced. [E2] [E3] [E4] [E5]
 ### Distinct program artwork
-A record in the 2026-12-02 commit describes missing posters for 14 of 15 programs. It reports adding editorial graphics while preserving official-image priority, and the changed-file list includes WebP assets. Actual appearance, rights and rendering remain unverified. [E2]
-
-### Implementation and limits
-Next.js static export and the existing design-system preparation script were inspected. This history is designed as a separate page generated from one Markdown source into TSX. No claim is made of complete history coverage, build success, accessibility or deployment. [E3]
+The 2026-12-02 development record describes missing posters for 14 of 15 programs. This review directly inspected the visual differences among the 14 original WebP files. Code preserves existing imagery and adds editorial graphics and alt text only to mapped IDs. These are not treated as official publicity; rights and actual card rendering require separate verification. [E6]
+### Design system and verification boundaries
+A generator based on one Markdown source is connected to Next.js static-export preparation. The page is designed to use shared text, surface and link components inside the existing SiteShell main landmark and provide language and evidence navigation. A full checkout, complete product build, all historical diffs, actual product accessibility and deployment remain unverified. [E7] [E8]
 
 ## JA
 ### 来館準備の情報設計
-ホームのソースはカタログ、日付別の公演検索、予約選択、来館案内を結び付ける。交通・駐車場、施設・座席、アクセシビリティサービスには個別の経路が宣言されている。コードで直接確認した構造であり、リンクの動作と施設貸出の全体的な利用経路は未検証である。[E1]
-
+ホームのソースはカタログ、日付別の公演検索、予約選択、来館案内を結び付ける。交通・駐車場、施設・座席、アクセシビリティサービスには個別の経路が宣言されている。リンクの動作と施設貸出の全体的な利用経路は未検証である。[E1]
+### ルートの正本化と回帰の修復
+2026-11-26のルート統合記録はv5のアプリをルートに移す決定と実行契約の変更を示す。その後、公演グリッドの最小幅とレスポンシブ列、来館写真と施設紹介の配置、ニュース行のgrid表示が復元された。CSSの変更を確認したが、画面全体は再現していない。[E2] [E3] [E4] [E5]
 ### 公演画像の差別化
-2026-12-02のコミット内の記録では15件中14件の公演にポスターがなかった問題が説明されている。公式画像の優先順位を保ちながら編集用画像を追加したと記録され、変更ファイルにはWebP素材が含まれる。実際の外観、権利、描画は未検証である。[E2]
-
-### 実装と制約
-Next.jsの静的エクスポートと既存のデザインシステム準備スクリプトを確認した。本記録は単一のMarkdownからTSXを生成する独立ページとして設計する。全履歴の網羅、ビルド成功、アクセシビリティ、公開を達成したとは主張しない。[E3]
+2026-12-02の開発記録では15件中14件の公演にポスターがなかった問題が説明されている。今回は14個のWebP原本の視覚的な違いを直接確認した。コードは既存画像を保持し、指定IDに限り編集用画像と代替テキストを追加する。公式広報物とは扱わず、権利と実際のカード描画は別途検証する必要がある。[E6]
+### デザインシステムと検証範囲
+単一Markdownを原本とする生成器をNext.jsの静的エクスポート準備に接続した。既存SiteShellのmain内で共通のテキスト・表面・リンクを使い、言語と根拠のナビゲーションを提供する設計である。完全なチェックアウト、製品全体のビルド、全履歴の差分、実製品のアクセシビリティと公開は未検証である。[E7] [E8]
 
 ## Evidence
-- E1: app/page.tsx blob 82a21e5556e4de14aeb20cccd986e381bbe012df (lines 1–70).
-- E2: https://github.com/hslcrb/resejongnewpac-himedia/commit/0b5827ecbd4b39159f75b8fee7012c9d4b984174 — documentation patch and asset filenames, not visual inspection.
-- E3: package.json blob dacd730dc61b49b89cebec721dd1698dcaa3be0f; next.config.mjs blob a9b81e6710f037d48eaba9a222420887b3e1c4e8; scripts/prepare-design-system.ts blob 34a6984d9db810ba4df59a5fd8517263d9ec5e73.
+- E1: https://github.com/hslcrb/resejongnewpac-himedia/blob/0b5827ecbd4b39159f75b8fee7012c9d4b984174/app/page.tsx — Home imports and visit declarations
+- E2: https://github.com/hslcrb/resejongnewpac-himedia/commit/f4a3b76ad966b2b5dd48438fc0fb5856341c0ded — Root consolidation; README patch, first file page only
+- E3: https://github.com/hslcrb/resejongnewpac-himedia/commit/106c212c81bfd6605b14aa3141a360d5d6bad2b8 — Program grid restoration
+- E4: https://github.com/hslcrb/resejongnewpac-himedia/commit/cf8f1a63ff14764c7b92e2a0d66cac3cff572754 — Visit and identity layout restoration
+- E5: https://github.com/hslcrb/resejongnewpac-himedia/commit/5335383b8266796005aa0e24cc17c599aa0a233c — News grid restoration
+- E6: https://github.com/hslcrb/resejongnewpac-himedia/commit/0b5827ecbd4b39159f75b8fee7012c9d4b984174 — Artwork change and source evidence; 14 originals directly viewed
+- E7: https://github.com/hslcrb/resejongnewpac-himedia/blob/0b5827ecbd4b39159f75b8fee7012c9d4b984174/components/SiteShell.tsx — Shared main landmark and skip link
+- E8: https://github.com/hslcrb/resejongnewpac-himedia/blob/0b5827ecbd4b39159f75b8fee7012c9d4b984174/scripts/prepare-design-system.ts — Existing build preparation contract
