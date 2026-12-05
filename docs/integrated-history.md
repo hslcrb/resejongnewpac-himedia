@@ -31,11 +31,11 @@ A generator based on one Markdown source is connected to Next.js static-export p
 単一Markdownを原本とする生成器をNext.jsの静的エクスポート準備に接続した。既存SiteShellのmain内で共通のテキスト・表面・リンクを使い、言語と根拠のナビゲーションを提供する設計である。完全なチェックアウト、製品全体のビルド、全履歴の差分、実製品のアクセシビリティと公開は未検証である。[E7] [E8]
 
 ## Evidence
-- E1: https://github.com/hslcrb/resejongnewpac-himedia/blob/0b5827ecbd4b39159f75b8fee7012c9d4b984174/app/page.tsx — Home imports and visit declarations
-- E2: https://github.com/hslcrb/resejongnewpac-himedia/commit/f4a3b76ad966b2b5dd48438fc0fb5856341c0ded — Root consolidation; README patch, first file page only
-- E3: https://github.com/hslcrb/resejongnewpac-himedia/commit/106c212c81bfd6605b14aa3141a360d5d6bad2b8 — Program grid restoration
-- E4: https://github.com/hslcrb/resejongnewpac-himedia/commit/cf8f1a63ff14764c7b92e2a0d66cac3cff572754 — Visit and identity layout restoration
-- E5: https://github.com/hslcrb/resejongnewpac-himedia/commit/5335383b8266796005aa0e24cc17c599aa0a233c — News grid restoration
-- E6: https://github.com/hslcrb/resejongnewpac-himedia/commit/0b5827ecbd4b39159f75b8fee7012c9d4b984174 — Artwork change and source evidence; 14 originals directly viewed
-- E7: https://github.com/hslcrb/resejongnewpac-himedia/blob/0b5827ecbd4b39159f75b8fee7012c9d4b984174/components/SiteShell.tsx — Shared main landmark and skip link
-- E8: https://github.com/hslcrb/resejongnewpac-himedia/blob/0b5827ecbd4b39159f75b8fee7012c9d4b984174/scripts/prepare-design-system.ts — Existing build preparation contract
+- E1: https://github.com/hslcrb/resejongnewpac-himedia/blob/0b5827ecbd4b39159f75b8fee7012c9d4b984174/app/page.tsx | Home imports and visit declarations
+- E2: https://github.com/hslcrb/resejongnewpac-himedia/commit/f4a3b76ad966b2b5dd48438fc0fb5856341c0ded | Root consolidation; README patch, first file page only
+- E3: https://github.com/hslcrb/resejongnewpac-himedia/commit/106c212c81bfd6605b14aa3141a360d5d6bad2b8 | Program grid restoration
+- E4: https://github.com/hslcrb/resejongnewpac-himedia/commit/cf8f1a63ff14764c7b92e2a0d66cac3cff572754 | Visit and identity layout restoration
+- E5: https://github.com/hslcrb/resejongnewpac-himedia/commit/5335383b8266796005aa0e24cc17c599aa0a233c | News grid restoration
+- E6: https://github.com/hslcrb/resejongnewpac-himedia/commit/0b5827ecbd4b39159f75b8fee7012c9d4b984174 | Artwork change and source evidence; 14 originals directly viewed
+- E7: https://github.com/hslcrb/resejongnewpac-himedia/blob/0b5827ecbd4b39159f75b8fee7012c9d4b984174/components/SiteShell.tsx | Shared main landmark and skip link
+- E8: https://github.com/hslcrb/resejongnewpac-himedia/blob/0b5827ecbd4b39159f75b8fee7012c9d4b984174/scripts/prepare-design-system.ts | Existing build preparation contract
