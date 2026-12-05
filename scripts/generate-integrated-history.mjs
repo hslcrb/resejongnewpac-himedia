@@ -20,7 +20,7 @@ for (const line of md.split('\n')) {
   }
   if (!locale || /[<>]/.test(line)) throw new Error('Unsupported Markdown line');
   if (locale === 'Evidence') {
-    const match = /^- (E\d+): (https:\/\/github\.com\/hslcrb\/resejongnewpac-himedia\/(?:blob|commit)\/[a-f0-9]{40}(?:\/[A-Za-z0-9._/-]+)?) — (.+)$/.exec(line);
+    const match = /^- (E\d+): (https:\/\/github\.com\/hslcrb\/resejongnewpac-himedia\/(?:blob|commit)\/[a-f0-9]{40}(?:\/[A-Za-z0-9._/-]+)?) \| (.+)$/.exec(line);
     if (!match || evidence.some(item => item.id === match[1]) || match[2].includes('/../')) throw new Error('Invalid evidence record');
     evidence.push({ id: match[1], url: match[2], label: match[3] });
     sections[locale].push(match[1]);
@@ -47,9 +47,9 @@ const sections = ${serialize(data)} as const;
 const evidence = ${serialize(evidence)} as const;
 const locales = [{key:'KO',lang:'ko',label:'한국어'},{key:'EN',lang:'en',label:'English'},{key:'JA',lang:'ja',label:'日本語'}] as const;
 export default function IntegratedHistory() {
-  return <article className="container page-content" aria-labelledby="history-title" style={{display:'grid',gap:'var(--space-6)',overflowWrap:'anywhere'}}>
+  return <article className="container page-content history-layout" aria-labelledby="history-title">
     <SystemText as="h1" variant="title" id="history-title">통합 개발기</SystemText>
-    <nav aria-label="개발기 언어 및 근거" style={{display:'flex',flexWrap:'wrap',gap:'var(--space-4)'}}>
+    <nav aria-label="개발기 언어 및 근거" className="history-navigation">
       {locales.map(({key,lang,label}) => <SystemLink key={key} variant="quiet" href={'#history-'+lang} lang={lang}>{label}</SystemLink>)}
       <SystemLink variant="quiet" href="#history-evidence">근거 / Evidence</SystemLink>
     </nav>
